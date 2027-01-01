@@ -1,0 +1,402 @@
+.stage,
+.backdrop,
+.players,
+.lectern,
+.actor,
+.plate,
+.versus,
+.captions,
+.broadcastTop,
+.eventFlash,
+.winner,
+.roundTitle {
+  position: absolute;
+}
+.stage,
+.backdrop,
+.players,
+.eventFlash {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage {
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+}
+.players {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  bottom: 0;
+}
+.player {
+  height: 100%;
+  width: calc(94% / var(--n));
+  position: relative;
+  isolation: isolate;
+}
+.duel .player {
+  width: 39%;
+}
+.actor {
+  inset: auto 2% 12%;
+  transform-origin: 50% 85%;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.85, 0.24, 1),
+    filter 0.6s;
+  filter: drop-shadow(0 5px 2px #13070d66);
+}
+.actor svg {
+  width: 100%;
+  height: auto;
+}
+.duel .actor {
+  inset: auto 2% 12%;
+}
+.player.speaking .actor {
+  transform: scale(1.085) translateY(-2%);
+}
+.player.eliminated .actor {
+  filter: grayscale(90%) brightness(0.65);
+}
+.lectern {
+  height: 23%;
+  inset: auto -1% -2%;
+  border: 0.6cqw solid #241315;
+  background: linear-gradient(
+    #ae5c2e 0 6%,
+    #582b20 7% 17%,
+    #2d1619 18% 24%,
+    #9e532b 25% 27%,
+    #4c2118 28% 90%
+  );
+  box-shadow:
+    inset 0 0.3cqw #ffbf6f,
+    0 0 2cqw #14080499;
+  border-radius: 0.8cqw 0.8cqw 0 0;
+}
+.lectern:after {
+  content: '';
+  position: absolute;
+  inset: 27% 4% -30%;
+  border: 0.6cqw solid #281515;
+  box-shadow: inset 0 0.2cqw #cc7a40;
+}
+.plate {
+  inset: auto 5% 4%;
+  padding: 1.05cqw 0.7cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7cqw;
+  background: #11141b;
+  box-shadow: 0.3cqw 0.5cqw 0 #130d13b5;
+  transform: skew(-10deg);
+  border: solid var(--accent);
+  border-width: 0.2cqw 0.6cqw;
+  color: var(--accent);
+}
+.plate b,
+.plate em {
+  font: 800 min(calc(129cqw / var(--letters) / var(--n)), calc(7.5cqw / var(--n)))/1 var(--cond);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.plate em {
+  color: white;
+  font-style: italic;
+}
+.plate:after,
+.plate:before {
+  content: '';
+  width: 0.4cqw;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  background: var(--accent);
+}
+.plate:before {
+  left: -1.6cqw;
+}
+.plate:after {
+  right: -1.6cqw;
+}
+.player.speaking .plate {
+  color: #121318;
+  background: var(--accent);
+}
+.player.speaking em {
+  color: inherit;
+}
+.versus {
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  z-index: 3;
+  width: 19%;
+  display: grid;
+  place-items: center;
+}
+.versus svg {
+  width: 100%;
+  position: absolute;
+  z-index: -1;
+}
+.versus b {
+  font: italic 900 9cqw/1 Barlow;
+  letter-spacing: -0.09em;
+  color: var(--yellow);
+  text-shadow: 0.3cqw 0.4cqw #8b441b;
+  transform: translate(-4%, -2%);
+}
+.eyes {
+  animation: blink 6s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.player:nth-child(2n) .eyes {
+  animation-delay: 2s;
+}
+@keyframes blink {
+  0%,
+  48%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.05);
+  }
+}
+
+.composition {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+  background: #0c0c10;
+}
+.composition.tall {
+  aspect-ratio: 9/16;
+}
+.screen {
+  cursor: none;
+  background: #000;
+}
+.screen .composition {
+  width: min(100vw, 177.777778vh);
+}
+.screen .tall {
+  width: min(100vw, 56.25vh);
+}
+.composition .stage {
+  height: 74%;
+}
+.composition .duel .player {
+  width: 30%;
+}
+.composition .actor {
+  max-width: 32cqw;
+  margin: auto;
+}
+.composition .player:not(:only-child) .actor {
+  bottom: 13%;
+  max-height: 78%;
+  display: flex;
+  justify-content: center;
+}
+.composition .actor svg {
+  max-height: 32cqw;
+}
+.composition .duel .plate b,
+.composition .duel .plate em {
+  font-size: min(calc(39cqw / var(--letters)), 2.8cqw);
+}
+.composition .plate {
+  padding: 0.65cqw 0.2cqw;
+}
+.composition .versus {
+  width: 14%;
+}
+.composition .versus b {
+  font-size: 6cqw;
+}
+.broadcastTop {
+  inset: 3% 2.4% auto;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font: 700 3.4cqmin/1 var(--cond);
+}
+.broadcastTop strong,
+.broadcastTop span {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  background: #101116ed;
+  padding: 1.2cqmin 2cqmin;
+  border-radius: 0.5cqw;
+}
+.broadcastTop strong {
+  color: var(--yellow);
+  margin-right: auto;
+  font-weight: 800;
+  font-style: italic;
+}
+.broadcastTop i {
+  color: white;
+}
+.broadcastTop svg {
+  width: 3cqmin;
+  height: 3cqmin;
+}
+.captions {
+  inset: 74% 0 0;
+  text-align: center;
+  padding: 1.5cqmin 3cqw 2cqmin;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.1cqmin;
+  border-top: 0.38cqmin solid #ffcc36;
+  background: #111217;
+  z-index: 3;
+}
+.captions strong {
+  font: 700 3.5cqmin/1 var(--cond);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--yellow);
+}
+.captions p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font: 650 4.35cqmin/1.25 var(--body);
+  letter-spacing: -0.02em;
+}
+.captions.exhibit {
+  background: #ffeab8;
+  color: #311d1d;
+  border-color: #cc4522;
+}
+.captions.exhibit strong {
+  color: #b12917;
+}
+.winner,
+.roundTitle {
+  top: 34%;
+  left: 0;
+  width: 100%;
+  background: var(--yellow);
+  color: #111216;
+  padding: 1.4cqmin 1cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  font: italic 800 8cqmin/1 var(--cond);
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  z-index: 2;
+}
+.roundTitle {
+  top: 11%;
+  left: 42%;
+  width: 16%;
+  font-size: 4cqmin;
+  border-radius: 0.5cqw;
+  padding: 1cqmin;
+}
+.tall .roundTitle {
+  top: 24%;
+  left: 30%;
+  width: 40%;
+  font-size: 6cqmin;
+}
+.winner svg {
+  width: 7cqmin;
+  height: 7cqmin;
+}
+.eventFlash {
+  background: linear-gradient(110deg, transparent 42%, #fff7 50%, transparent 58%);
+}
+.tall .stage {
+  height: 70%;
+}
+.tall .captions {
+  inset: 70% 0 0;
+  padding: 4cqmin 5cqmin;
+}
+.tall .captions p {
+  font-size: 4.9cqmin;
+}
+.captions p {
+  max-width: 100%;
+}
+.composition .duel .player.speaking .actor {
+  transform: scale(1.05) translateY(-1%);
+}
+.composition:not(.tall) .player .actor {
+  max-height: 74%;
+}
+.composition:not(.tall) .actor svg {
+  max-height: 30cqw;
+}
+.tall .winner {
+  top: 18%;
+}
+.tall .captions strong,
+.tall .broadcastTop {
+  font-size: 4.5cqmin;
+}
+.tall .players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: end;
+  padding: 0 2cqw 3cqw;
+}
+.tall .player,
+.tall .duel .player {
+  width: 100%;
+  height: calc(103cqw / round(up, var(--n) / 2));
+}
+.tall .duel .player {
+  height: 76cqw;
+}
+.tall .stage .actor {
+  max-width: 48cqw;
+  inset: auto 0 12%;
+  height: 74%;
+}
+.tall .actor svg {
+  max-height: 100%;
+  width: auto;
+}
+.tall .stage .plate b,
+.tall .stage .plate em {
+  font-size: min(calc(64cqw / var(--letters)), 4.6cqw);
+}
+.tall .stage .plate {
+  padding: 1.8cqw 0.2cqw;
+  bottom: 3%;
+}
+.tall .stage .versus {
+  top: 27%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eyes {
+    animation: none;
+  }
+  .actor {
+    transition: none;
+  }
+}
